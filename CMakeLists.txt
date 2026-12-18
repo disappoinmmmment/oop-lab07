@@ -10,3 +10,6 @@ set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
 add_library(EditorTools MODULE tools.cpp group.cpp objects.h)
 target_link_libraries(EditorTools PRIVATE Qt6::Widgets)
 set_target_properties(EditorTools PROPERTIES PREFIX "")
+
+add_library(SceneModel STATIC scene.cpp scene.h files.cpp)
+target_link_libraries(SceneModel PUBLIC Qt6::Widgets)
