@@ -22,7 +22,7 @@ struct Observer {
 };
 
 class Object {
-public:
+  public:
     int id = 0;
     QString type, name;
     QList<const Observer *> observers;
@@ -37,9 +37,7 @@ public:
     virtual QColor color() const = 0;
     virtual void tint(QColor) = 0;
     virtual bool load(const QJsonObject &, const Read &) = 0;
-    virtual QJsonObject save() const {
-        return {{"id",id},{"type",type},{"name",name}};
-    }
+    virtual QJsonObject save() const { return {{"id", id}, {"type", type}, {"name", name}}; }
 };
 
 // Единственный интерфейс для создания объектов и команд в модуле.
@@ -49,5 +47,5 @@ struct Factory {
     virtual Ptr create(QString type) const = 0;
     virtual QUndoCommand *command(QString, Action, Action) const = 0;
 };
-Q_DECLARE_INTERFACE(Factory,"ru.oop.Lab67.Factory/1.0")
+Q_DECLARE_INTERFACE(Factory, "ru.oop.Lab67.Factory/1.0")
 Ptr makeGroup();

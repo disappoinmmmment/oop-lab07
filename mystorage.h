@@ -4,10 +4,8 @@
 #include <vector>
 
 // Контейнер из ЛР 3.1. Передача по значению позволяет хранить и unique_ptr.
-template<class T>
-class MyStorage
-{
-public:
+template <class T> class MyStorage {
+  public:
     using Index = typename std::vector<T>::size_type;
     auto begin() { return m_items.begin(); }
     auto end() { return m_items.end(); }
@@ -20,12 +18,11 @@ public:
 
     void add(T object) { m_items.push_back(std::move(object)); }
 
-    void remove(Index index)
-    {
+    void remove(Index index) {
         if (index < getCount())
             m_items.erase(m_items.begin() + index);
     }
 
-private:
+  private:
     std::vector<T> m_items;
 };
